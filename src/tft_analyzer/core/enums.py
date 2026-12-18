@@ -66,6 +66,9 @@ class ActionType(StrEnum):
     PURCHASE_XP = "purchase_xp"
     EQUIP_ITEM = "equip_item"
     MOVE_UNIT = "move_unit"
+    BENCH_TO_BOARD = "bench_to_board"
+    BOARD_TO_BENCH = "board_to_bench"
+    UNKNOWN_ECON_ACTION = "unknown_econ_action"
     CHOOSE_AUGMENT = "choose_augment"
 
     HOLD_ECONOMY = "hold_economy"
@@ -87,3 +90,19 @@ class DecisionType(StrEnum):
     UNIT_UPGRADE = "unit_upgrade"
     POSITIONING_CHANGE = "positioning_change"
     OTHER = "other"
+
+
+
+class EventQuality(StrEnum):
+    TRUSTED = "trusted"
+    TIMING_UNCERTAIN = "timing_uncertain"
+    SUSPICIOUS = "suspicious"
+
+
+class ReductionAction(StrEnum):
+    INITIALIZED = "initialized"
+    APPLIED = "applied"
+    APPLIED_WITH_MISMATCH = "applied_with_mismatch"
+    SKIPPED_VALIDATION = "skipped_validation"
+    IGNORED_NO_CHANGE = "ignored_no_change"
+    METADATA_REFRESHED = "metadata_refreshed"

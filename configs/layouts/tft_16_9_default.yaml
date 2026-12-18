@@ -1,0 +1,207 @@
+schema_version: 1
+profile_id: tft_16_9_default_v6
+description: >-
+  Initial TFT 16:9 HUD layout calibrated from a real 1920x1080 match capture.
+  Coordinates are normalized and resolution-independent, but this profile still
+  assumes the default/similar in-game UI scale.
+aspect_ratio: 1.7777777778
+aspect_ratio_tolerance: 0.02
+reference_width: 1920
+reference_height: 1080
+ui_scale_hint: default
+metadata:
+  calibrated_on: 1920x1080
+  calibration_status: validated_static_rois_plus_initial_board_bench_geometry
+  notes: Static HUD/shop ROIs validated on real frames. Stage 2.1.2 adds stage search/localization because early 1-x rounds render farther right. Player HP is resolved dynamically inside players_panel. Stage 3.3 adds initial board/bench search regions; their cell geometry requires real-frame acceptance.
+
+rois:
+  stage_value:
+    x: 0.40104167
+    y: 0.00370370
+    w: 0.03541667
+    h: 0.03518519
+    group: hud
+    purpose: OCR stage/round value such as 3-3.
+
+  # Tight OCR-only HUD ROIs calibrated from real 1920x1080 crops.
+  # Wider *_value ROIs below are intentionally retained as visual context.
+  stage_search_region:
+    x: 0.38854167
+    y: 0.00370370
+    w: 0.05520833
+    h: 0.03055556
+    group: hud_ocr
+    purpose: Search region for stage/round text. Early 1-x rounds render slightly farther right than later stages.
+
+  stage_text:
+    x: 0.40104167
+    y: 0.00648148
+    w: 0.02083333
+    h: 0.02222222
+    group: hud_ocr
+    purpose: Tight text-only OCR area for stage/round, excluding the lower HUD border.
+
+  phase_banner:
+    x: 0.45468750
+    y: 0.14444444
+    w: 0.09114583
+    h: 0.04629630
+    group: hud
+    purpose: Optional scene/phase cue such as Planning.
+
+  level_value:
+    x: 0.13958333
+    y: 0.80740741
+    w: 0.04270833
+    h: 0.03703704
+    group: economy
+    purpose: OCR player level text such as Lvl. 5.
+
+  level_text:
+    x: 0.14270833
+    y: 0.81481481
+    w: 0.03229167
+    h: 0.02222222
+    group: economy_ocr
+    purpose: Tight OCR area for level text, excluding the upper gold border.
+
+  xp_value:
+    x: 0.20729167
+    y: 0.80740741
+    w: 0.03020833
+    h: 0.03703704
+    group: economy
+    purpose: OCR XP text such as 12/20.
+
+  xp_text:
+    x: 0.21354167
+    y: 0.81851852
+    w: 0.02083333
+    h: 0.02037037
+    group: economy_ocr
+    purpose: Tight OCR area for XP current/required, excluding decorative frame edges.
+
+  gold_value:
+    x: 0.49427083
+    y: 0.80555556
+    w: 0.03645833
+    h: 0.04074074
+    group: economy
+    purpose: OCR current gold value.
+
+  gold_number:
+    x: 0.50104167
+    y: 0.81851852
+    w: 0.02291667
+    h: 0.02037037
+    group: economy_ocr
+    purpose: Tight centered OCR area for current gold digits only.
+
+  players_panel:
+    x: 0.87000000
+    y: 0.15500000
+    w: 0.13000000
+    h: 0.59000000
+    group: players
+    purpose: >-
+      Dynamic player-list search area. Future PlayerListRecognizer locates the
+      local player's row inside this panel, then extracts HP relative to that row.
+
+  board_region:
+    x: 0.20500000
+    y: 0.28000000
+    w: 0.59000000
+    h: 0.45000000
+    group: board
+    purpose: Broad local-player board search/debug region. Cell centers are calibrated separately as a perspective lattice.
+
+  bench_region:
+    x: 0.24500000
+    y: 0.73500000
+    w: 0.51000000
+    h: 0.10500000
+    group: bench
+    purpose: Local-player nine-slot bench search/debug region above the shop.
+
+  shop_region:
+    x: 0.24843750
+    y: 0.85740741
+    w: 0.52291667
+    h: 0.14259259
+    group: shop
+    purpose: Whole five-card shop strip; useful for change detection.
+
+  shop_0_card:
+    x: 0.25000000
+    y: 0.86018519
+    w: 0.10104167
+    h: 0.13888889
+    group: shop
+    purpose: Full shop card 0.
+  shop_0_portrait:
+    x: 0.25000000
+    y: 0.86018519
+    w: 0.10104167
+    h: 0.10000000
+    group: shop_portrait
+    purpose: Champion visual area for shop slot 0.
+
+  shop_1_card:
+    x: 0.35468750
+    y: 0.86018519
+    w: 0.10104167
+    h: 0.13888889
+    group: shop
+    purpose: Full shop card 1.
+  shop_1_portrait:
+    x: 0.35468750
+    y: 0.86018519
+    w: 0.10104167
+    h: 0.10000000
+    group: shop_portrait
+    purpose: Champion visual area for shop slot 1.
+
+  shop_2_card:
+    x: 0.45937500
+    y: 0.86018519
+    w: 0.10104167
+    h: 0.13888889
+    group: shop
+    purpose: Full shop card 2.
+  shop_2_portrait:
+    x: 0.45937500
+    y: 0.86018519
+    w: 0.10104167
+    h: 0.10000000
+    group: shop_portrait
+    purpose: Champion visual area for shop slot 2.
+
+  shop_3_card:
+    x: 0.56458333
+    y: 0.86018519
+    w: 0.10104167
+    h: 0.13888889
+    group: shop
+    purpose: Full shop card 3.
+  shop_3_portrait:
+    x: 0.56458333
+    y: 0.86018519
+    w: 0.10104167
+    h: 0.10000000
+    group: shop_portrait
+    purpose: Champion visual area for shop slot 3.
+
+  shop_4_card:
+    x: 0.66875000
+    y: 0.86018519
+    w: 0.10104167
+    h: 0.13888889
+    group: shop
+    purpose: Full shop card 4.
+  shop_4_portrait:
+    x: 0.66875000
+    y: 0.86018519
+    w: 0.10104167
+    h: 0.10000000
+    group: shop_portrait
+    purpose: Champion visual area for shop slot 4.

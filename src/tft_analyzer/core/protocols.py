@@ -2,11 +2,13 @@ from collections.abc import Iterable
 from typing import Protocol
 
 from tft_analyzer.core.models import (
+    EventValidation,
     Finding,
     GameEvent,
     GameState,
     Observation,
     SemanticAction,
+    TrackedHUDState,
 )
 
 
@@ -22,6 +24,24 @@ class EventDetector(Protocol):
         observations: Iterable[Observation],
     ) -> Iterable[GameEvent]:
         ...
+
+
+class TrackedStateEventDetector(Protocol):
+    def ingest_state(
+        self,
+        state: TrackedHUDState,
+    ) -> Iterable[GameEvent]:
+        ...
+
+
+
+class EventValidator(Protocol):
+    def validate(
+        self,
+        event: GameEvent,
+    ) -> EventValidation:
+        ...
+
 
 
 class StateReducer(Protocol):

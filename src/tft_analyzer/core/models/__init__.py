@@ -1,7 +1,13 @@
 from .actions import SemanticAction
 from .analysis import Finding
 from .base import SchemaModel
-from .decisions import DecisionEpisode
+from .decisions import (
+    DecisionActionGroup,
+    DecisionBoundaryState,
+    DecisionEconomySummary,
+    DecisionEpisode,
+    DecisionSamplingSummary,
+)
 from .evidence import EvidenceRef
 from .events import GameEvent
 from .game import (
@@ -10,16 +16,25 @@ from .game import (
     OpponentSnapshot,
     PlayerState,
     ShopState,
+    StateFieldMeta,
     UnitInstance,
 )
 from .manifest import MatchManifest, PipelineVersions
 from .observations import Observation
 from .transitions import TransitionSample
+from .tracking import TrackedField, TrackedHUDState, TrackingDecision
+from .validation import EventValidation
+from .reduction import StateReductionDecision
 
 __all__ = [
     "BoardPosition",
+    "DecisionActionGroup",
+    "DecisionBoundaryState",
+    "DecisionEconomySummary",
     "DecisionEpisode",
+    "DecisionSamplingSummary",
     "EvidenceRef",
+    "EventValidation",
     "Finding",
     "GameEvent",
     "GameState",
@@ -31,6 +46,11 @@ __all__ = [
     "SchemaModel",
     "SemanticAction",
     "ShopState",
+    "StateFieldMeta",
+    "StateReductionDecision",
+    "TrackedField",
+    "TrackedHUDState",
+    "TrackingDecision",
     "TransitionSample",
     "UnitInstance",
 ]
